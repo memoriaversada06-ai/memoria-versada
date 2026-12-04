@@ -41,3 +41,7 @@
 @media(max-width:640px){.hero h1{font-size:clamp(3rem,11.5vw,4.2rem);letter-spacing:-.045em}.sertão-cactus{width:58px;left:0;bottom:auto;top:85px}.sertão-landscape{margin-top:-20px;margin-bottom:10px}.catalog-info{flex-wrap:wrap;gap:12px}.hero-visual svg.hero-sun{width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){.scroll-entry{opacity:1;transform:none;transition:none}.sertão-cactus{transform:none}}
 @media print{.sertão-cactus,.sertão-landscape,.history-cactus{display:none}.scroll-entry{opacity:1;transform:none}}
+
+/* Mantém as sugestões acima da imagem do hero em telas estreitas. */
+.hero-copy{position:relative;z-index:2}
+.hero-visual{z-index:1}
