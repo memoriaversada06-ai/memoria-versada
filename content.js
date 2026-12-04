@@ -26,10 +26,10 @@ window.MV_CONTENT = {
     ['Marcelo Amaral','Professor Coordenador','marcelo']
   ],
   photos: [
-    {file:'cidade-1.webp',title:'Poesia pelo caminho',caption:'Versos nas paredes, fachadas coloridas e um violão emolduram a passagem pela cidade.'},
-    {file:'cidade-2.webp',title:'A poesia ocupa a rua',caption:'Escultura de uma figura com instrumento de cordas em meio à paisagem urbana.'},
-    {file:'cidade-3.webp',title:'Um violão ilumina a noite',caption:'Estrutura iluminada em forma de violão, com o nome de São José do Egito, em uma rotatória.'},
-    {file:'cidade-4.webp',title:'Arquitetura e memória',caption:'Fachada de igreja em tons de amarelo, com torre e janelas em arco.'},
-    {file:'cidade-5.webp',title:'Um olhar sobre a cidade',caption:'Fachada do edifício identificado como Prefeitura Municipal, com escadarias e detalhes ornamentais.'}
+    {file:'cidade-1.webp',title:'Rua com versos nas paredes',caption:'Versos nas paredes, fachadas coloridas e um violão emolduram a passagem pela cidade.'},
+    {file:'cidade-2.webp',title:'Escultura com instrumento de cordas',caption:'Escultura de uma figura com instrumento de cordas em meio à paisagem urbana.'},
+    {file:'cidade-3.webp',title:'Monumento iluminado em forma de violão',caption:'Estrutura iluminada em forma de violão, com o nome de São José do Egito, em uma rotatória.'},
+    {file:'cidade-4.webp',title:'Fachada de igreja',caption:'Fachada de igreja em tons de amarelo, com torre e janelas em arco.'},
+    {file:'cidade-5.webp',title:'Prefeitura Municipal',caption:'Fachada do edifício identificado como Prefeitura Municipal, com escadarias e detalhes ornamentais.'}
   ]
 };

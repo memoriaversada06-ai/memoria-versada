@@ -1,0 +1,43 @@
+/* Cactos e paisagem ficam fora das áreas de leitura e dos controles. */
+.sertão-cactus{position:absolute;left:-55px;bottom:175px;width:80px;color:var(--brown);z-index:2;pointer-events:none;transform:rotate(-5deg)}
+.sertão-cactus svg,.history-cactus svg{width:100%;height:auto;display:block}
+.sertão-landscape{color:var(--brown);max-width:1000px;margin-top:-12px;pointer-events:none}
+.sertão-landscape svg{width:100%;height:auto;display:block}
+.history-cactus{display:block;width:95px;margin:30px auto;color:var(--brown)}
+.hero-visual svg.hero-sun{animation:none}
+.hero h1{font-size:clamp(3.2rem,5.1vw,5.6rem)}
+.work-card{border-bottom:4px double var(--line)}
+.team-grid{grid-template-columns:repeat(auto-fit,minmax(170px,214px));gap:32px;justify-content:start}.team-card img{width:100%;max-width:214px;filter:none}.team-card h3{font-size:1.5rem}
+@media(max-width:640px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}}
+.work-card .card-bottom .icon{transition:transform .22s ease}
+.work-card:focus-within .card-bottom .icon{transform:rotate(-10deg)}
+.cordel{transform-origin:50% 0}
+.cordel:focus-visible{outline:3px solid var(--brown);outline-offset:6px}
+.search-form:focus-within{box-shadow:0 0 0 3px #b8740033}
+.search-form{transition:box-shadow .2s ease}
+.button:active,.search-submit:active,.icon-button:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:no-preference){
+ .reveal{animation-duration:.22s;animation-delay:0s}
+ .scroll-entry{animation:none;opacity:1;transform:none}
+ .scroll-entry.is-visible{animation:content-enter .3s ease both}
+ .menu-dialog[open],.photo-dialog[open]{animation:panel-open .2s ease both}
+ .filter-grid.is-open{animation:panel-open .2s ease both}
+ .suggestions:not([hidden]){animation:panel-open .15s ease both}
+ .subnav [aria-current=page]{animation:tab-emphasis .25s ease both}
+ .mobile-nav [aria-current=page] .icon{animation:nav-select .25s ease both}
+ @media(hover:hover){
+  .cordel:hover{animation:cordel-swing .45s ease both}
+  .work-card:hover .card-bottom .icon{transform:rotate(-10deg)}
+  .hero-visual:hover .sertão-cactus{transform:rotate(0deg);transition:transform .5s ease}
+ }
+}
+@keyframes panel-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise-in{from{opacity:.75;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes content-enter{from{transform:translateY(7px)}to{transform:translateY(0)}}
+@keyframes tab-emphasis{from{border-bottom-color:transparent}to{border-bottom-color:var(--brown)}}
+@keyframes nav-select{from{transform:translateY(3px)}to{transform:translateY(0)}}
+@keyframes cordel-swing{0%{transform:rotate(var(--tilt))}40%{transform:rotate(-3deg)}75%{transform:rotate(1.5deg)}100%{transform:rotate(0deg) translateY(-3px)}}
+@media(max-width:900px){.sertão-cactus{width:65px;left:-18px;bottom:150px}}
+@media(max-width:640px){.hero h1{font-size:clamp(3rem,11.5vw,4.2rem);letter-spacing:-.045em}.sertão-cactus{width:58px;left:0;bottom:auto;top:85px}.sertão-landscape{margin-top:-20px;margin-bottom:10px}.catalog-info{flex-wrap:wrap;gap:12px}.hero-visual svg.hero-sun{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){.scroll-entry{opacity:1;transform:none;transition:none}.sertão-cactus{transform:none}}
+@media print{.sertão-cactus,.sertão-landscape,.history-cactus{display:none}.scroll-entry{opacity:1;transform:none}}
