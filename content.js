@@ -49,10 +49,10 @@ window.MV_CONTENT = {
     {file:'historia/sanbra.jpg',title:'Fachada da SANBRA',caption:'Na parede do galpão, ainda se lê parte do nome Sociedade Algodoeira do Nordeste Brasileiro.',frame:80}
   ],
   photos: [
-    {file:'cidade-1.webp',title:'Rua com versos nas paredes',caption:'Versos nas paredes, fachadas coloridas e um violão emolduram a passagem pela cidade.'},
-    {file:'cidade-2.webp',title:'Escultura com instrumento de cordas',caption:'Escultura de uma figura com instrumento de cordas em meio à paisagem urbana.'},
-    {file:'cidade-3.webp',title:'Monumento iluminado em forma de violão',caption:'Estrutura iluminada em forma de violão, com o nome de São José do Egito, em uma rotatória.'},
-    {file:'cidade-4.webp',title:'Fachada de igreja',caption:'Fachada de igreja em tons de amarelo, com torre e janelas em arco.'},
-    {file:'cidade-5.webp',title:'Prefeitura Municipal',caption:'Fachada do edifício identificado como Prefeitura Municipal, com escadarias e detalhes ornamentais.'}
+    {file:'cidade-1.webp',title:"Beco de Laura",caption:'Versos nas paredes, fachadas coloridas e um violão emolduram a passagem pela cidade.',source:{"label":"Paixão por Pernambuco · Facebook","url":"https://www.facebook.com/paixaope/posts/858896561516632/"}},
+    {file:'cidade-2.webp',title:'Escultura com instrumento de cordas',caption:'Escultura de uma figura com instrumento de cordas em meio à paisagem urbana.',source:{"label":"CBN Recife · Blog do Elielson","url":"https://acervo.cbnrecife.com/blogdoelielson/artigo/sao-jose-do-egito-e-destaque-no-ranking-de-eficiencia-municipal-da-folha-de-sao-paulo"}},
+    {file:'cidade-3.webp',title:'Monumento iluminado em forma de violão',caption:'Estrutura iluminada em forma de violão, com o nome de São José do Egito, em uma rotatória.',source:{"label":"Publicação no Instagram","url":"https://www.instagram.com/p/Da3wsldpOwT/"}},
+    {file:'cidade-4.webp',title:'Fachada de igreja',caption:'Fachada de igreja em tons de amarelo, com torre e janelas em arco.',source:{"label":"São José do Egito Capital da Poesia","url":"https://saojosedoegitope.wixsite.com/inicial"}},
+    {file:'cidade-5.webp',title:'Prefeitura Municipal',caption:'Fachada do edifício identificado como Prefeitura Municipal, com escadarias e detalhes ornamentais.',source:{"label":"Publicação no Instagram","url":"https://www.instagram.com/p/DSyS-YjiVcG/"}}
   ]
 };
