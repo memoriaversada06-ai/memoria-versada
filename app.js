@@ -5,6 +5,8 @@
   let catalog={works:[],authors:[]}, works=[], authorMap=new Map(), lastRoute='', readerSize=1.19;
   const scrollPositions=new Map();
   const icons={
+    play:'<path d="M6 4v16l13-8Z" fill="currentColor"/>',
+    external:'<path d="M6 18 18 6M6 6h12v12"/>',
     home:'<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>',
     book:'<path d="M12 5v16M12 5C9 2 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-2-10 1Z"/>',
     feather:'<path d="M4 21 18 7M7 17C-1 9 11 1 21 3c1 10-6 22-14 14Z"/><path d="m10 14 7 1M13 11l1-6"/>',
@@ -43,7 +45,7 @@
     document.querySelector('#footer').innerHTML=`<div class="site-footer"><div class="container"><div class="footer-top"><div><a href="#/" class="footer-brand">Memória Versada</a><p class="muted">Acervo literário de<br>São José do Egito · Pernambuco</p></div><div><h3>Explore o acervo</h3><p><a href="#/acervo">Obras</a> · <a href="#/biografias">Biografias</a></p><p><a href="#/historia">Conheça o berço da poesia</a></p></div><div><h3>Envio de obras</h3><p><a href="${C.forms}" target="_blank" rel="noopener noreferrer">Envie sua obra</a> · <a href="#/projeto">Conheça o projeto</a></p><p><a href="${C.instagram}" target="_blank" rel="noopener noreferrer">@memoria.versada_</a></p></div></div><div class="partners" aria-label="Instituições do projeto"><span class="ete">ETE Professora<br>Célia Siqueira</span><img src="assets/institucional/facepe.png" alt="FACEPE" loading="lazy"><img src="assets/institucional/secretaria-cultura.png" alt="Secretaria de Cultura, Turismo e Esporte" loading="lazy"><img src="assets/institucional/prefeitura-sje.png" alt="Prefeitura de São José do Egito" loading="lazy"></div><div class="footer-bottom"><span>Acervo cultural de acesso gratuito e sem fins financeiros.</span></div></div></div>`;
   }
   function searchForm(value='',id='search'){return `<form class="search-form ${id==='catalog-search'?'catalog-search':''}" data-search-form autocomplete="off" role="search" aria-label="Pesquisa de obras">${icon('search')}<label class="sr-only" for="${id}">Pesquisar título, autor ou palavra</label><input id="${id}" name="q" type="search" value="${esc(value)}" placeholder="Título, autor ou palavra…" aria-controls="${id}-suggestions" aria-expanded="false"><button class="search-submit" type="submit">Buscar</button><div class="suggestions" id="${id}-suggestions" hidden></div></form>`;}
-  function workCard(w,i=0,match=null){const a=authorForWork(w);return `<article class="work-card reveal stagger-${i%3}"><span class="work-kind">${esc(w.genre||'Poesia')}</span><h3><a class="feature-link" href="${url('obra/'+w.id)}">${esc(w.title||'Sem título')}</a></h3><p class="author">${a?`<a class="author-link" href="${url('autor/'+a.id)}">${esc(authorName(w))}</a>`:esc(authorName(w))}</p><p class="excerpt">${esc(snippet(w.text,170))}</p>${match?.related?'<p class="approx">Termo relacionado</p>':match?.approximate?'<p class="approx">Grafia semelhante</p>':''}<div class="card-bottom"><span>${esc(w.tags?.[0]||'Produção autoral')}</span>${icon('book')}</div></article>`;}
+  function workCard(w,i=0,match=null){const a=authorForWork(w);return `<article class="work-card reveal stagger-${i%3}"><span class="work-kind">${esc(w.genre||'Poema')}</span><h3><a class="feature-link" href="${url('obra/'+w.id)}">${esc(w.title||'Sem título')}</a></h3><p class="author">${a?`<a class="author-link" href="${url('autor/'+a.id)}">${esc(authorName(w))}</a>`:esc(authorName(w))}</p><p class="excerpt">${esc(snippet(w.text,170))}</p>${match?.related?'<p class="approx">Termo relacionado</p>':match?.approximate?'<p class="approx">Grafia semelhante</p>':''}<div class="card-bottom"><span>${esc(w.tags?.[0]||'Produção autoral')}</span>${icon('book')}</div></article>`;}
   function featuredWorks(){const names=new Set();const picks=[];for(const w of works){if(w.title!=='Sem título'&&w.text&&w.text.length>80&&!names.has(w.author)){picks.push(w);names.add(w.author);}if(picks.length===3)break;}return picks.length?picks:works.slice(0,3);}
   function contribute(){return `<section class="contribute container"><div><h2>Envie uma obra para o acervo</h2><p>Preencha o formulário com a obra e as informações de autoria para revisão da equipe.</p></div><a class="button" href="${C.forms}" target="_blank" rel="noopener noreferrer">${icon('send')}Enviar obra</a></section>`;}
   function home(){
@@ -65,16 +67,71 @@
   }
   function breadcrumb(items){return `<nav class="breadcrumb" aria-label="Você está em"><a href="#/">Início</a>${items.map(([title,link])=>`${icon('chevron')}${link?`<a href="${link}">${esc(title)}</a>`:`<span aria-current="page">${esc(title)}</span>`}`).join('')}</nav>`;}
   function workPage(id){const w=works.find(x=>x.id===id);if(!w)return notFound();const a=authorForWork(w);let back='#/acervo';try{back=sessionStorage.getItem('mv-last-catalog')||back;}catch{}
-    return `<div class="container"><div class="page-heading">${breadcrumb([['Acervo',back],[w.title||'Sem título',null]])}</div><div class="reader-layout"><article class="reader-paper reveal"><span class="eyebrow">${esc(w.genre||'Poesia')}</span><h1>${esc(w.title||'Sem título')}</h1>${a?`<a class="reader-author" href="${url('autor/'+a.id)}">${esc(authorName(w))}</a>`:`<p class="reader-author">${esc(authorName(w))}</p>`}<div class="reader-tools" aria-label="Opções de leitura"><button data-action="smaller" aria-label="Diminuir tamanho do texto">A−</button><button data-action="larger" aria-label="Aumentar tamanho do texto">A+</button><button data-action="share">${icon('share')}Compartilhar</button><button data-action="print">${icon('project')}Imprimir</button></div><div class="poem" style="--reader-size:${readerSize}rem">${esc(w.text)}</div><p class="poem-signature">${esc(authorName(w))}</p></article><aside class="reader-sidebar"><section><h2>Sobre esta obra</h2>${w.city?`<p>${esc(w.city)}</p>`:''}<div class="tag-list">${(w.tags||[]).map(t=>`<a href="${url('acervo',{tag:t})}">${esc(t)}</a>`).join('')}</div>${w.sourceUrl?`<a class="text-link" href="${safeUrl(w.sourceUrl)}" target="_blank" rel="noopener noreferrer">Consultar documento original</a>`:''}</section>${a?`<section><h2>Sobre ${esc(a.name)}</h2><p>${esc(snippet(bioText(a),230))}</p><a class="text-link" href="${url('autor/'+a.id)}">Ler biografia</a></section>`:''}<section><h2>Mais opções</h2><p><a class="text-link" href="${url('acervo',{author:w.author})}">Mais obras deste autor</a></p><p><a class="text-link" href="${C.forms}" target="_blank" rel="noopener noreferrer">Sugerir uma correção</a></p></section><a class="button secondary" href="${esc(back)}">Voltar aos resultados</a></aside></div></div>`;
+    return `<div class="container"><div class="page-heading">${breadcrumb([['Acervo',back],[w.title||'Sem título',null]])}</div><div class="reader-layout"><article class="reader-paper reveal"><span class="eyebrow">${esc(w.genre||'Poema')}</span><h1>${esc(w.title||'Sem título')}</h1>${a?`<a class="reader-author" href="${url('autor/'+a.id)}">${esc(authorName(w))}</a>`:`<p class="reader-author">${esc(authorName(w))}</p>`}<div class="reader-tools" aria-label="Opções de leitura"><button data-action="smaller" aria-label="Diminuir tamanho do texto">A−</button><button data-action="larger" aria-label="Aumentar tamanho do texto">A+</button><button data-action="share">${icon('share')}Compartilhar</button><button data-action="print">${icon('project')}Imprimir</button></div><div class="poem" style="--reader-size:${readerSize}rem">${esc(w.text)}</div><p class="poem-signature">${esc(authorName(w))}</p></article><aside class="reader-sidebar"><section><h2>Sobre esta obra</h2>${w.city?`<p>${esc(w.city)}</p>`:''}<div class="tag-list">${(w.tags||[]).map(t=>`<a href="${url('acervo',{tag:t})}">${esc(t)}</a>`).join('')}</div>${w.sourceUrl?`<a class="text-link" href="${safeUrl(w.sourceUrl)}" target="_blank" rel="noopener noreferrer">Consultar documento original</a>`:''}</section>${a?`<section><h2>Sobre ${esc(a.name)}</h2><p>${esc(snippet(bioText(a),230))}</p><a class="text-link" href="${url('autor/'+a.id)}">Ler biografia</a></section>`:''}<section><h2>Mais opções</h2><p><a class="text-link" href="${url('acervo',{author:w.author})}">Mais obras deste autor</a></p><p><a class="text-link" href="${C.forms}" target="_blank" rel="noopener noreferrer">Sugerir uma correção</a></p></section><a class="button secondary" href="${esc(back)}">Voltar aos resultados</a></aside></div></div>`;
   }
   function authorsPage(p){const q=p.get('q')||'';const order=p.get('order')==='za'?'za':'az';const list=catalog.authors.filter(a=>{const n=S.normalize(a.name),query=S.normalize(q);return !query||n.includes(query)||query.split(' ').every(t=>n.split(' ').some(x=>x.includes(t)||(t.length>3&&S.distance(x,t)<=1)));}).sort((a,b)=>(order==='za'?-1:1)*a.name.localeCompare(b.name,'pt-BR'));return `<div class="container"><header class="page-heading reveal"><h1>Biografias</h1><p>Consulte a trajetória dos autores. Busque pelo nome ou altere a ordem alfabética.</p></header><form class="search-form" data-author-search role="search" aria-label="Pesquisar biografias">${icon('search')}<label class="sr-only" for="author-query">Nome do autor</label><input id="author-query" name="q" type="search" value="${esc(q)}" placeholder="Procure pelo nome do autor"><button class="search-submit">Buscar</button></form><div class="catalog-info"><p role="status">${list.length} ${list.length===1?'biografia':'biografias'}</p>${q?`<a class="text-link" href="${url('biografias',{order})}">Limpar busca</a>`:''}<div class="sort-wrap"><label for="author-sort">Ordenar por nome</label><select id="author-sort" class="sort-select" aria-label="Ordenar biografias por nome"><option value="az" ${order==='az'?'selected':''}>Nome: A a Z</option><option value="za" ${order==='za'?'selected':''}>Nome: Z a A</option></select></div></div><div class="author-directory">${list.map(a=>`<article class="author-entry"><h2><a class="feature-link" href="${url('autor/'+a.id)}">${esc(a.name)}</a></h2><p>${esc(snippet(bioText(a),240))}</p><div class="entry-bottom"><span>Ler biografia</span>${icon('plus')}</div></article>`).join('')}</div>${!list.length?'<div class="empty"><h2>Nenhuma biografia encontrada.</h2><p>Tente buscar por parte do nome.</p></div>':''}</div>`;}
   function authorPage(id){const a=catalog.authors.find(x=>x.id===id);if(!a)return notFound();const authored=works.filter(w=>authorForWork(w)?.id===a.id);return `<div class="container"><header class="page-heading">${breadcrumb([['Biografias','#/biografias'],[a.name,null]])}<span class="eyebrow">Biografia</span><h1>${esc(a.name)}</h1></header><article class="bio-page reveal"><div class="bio-text">${esc(bioText(a))}</div>${a.sourceUrl?`<p class="source"><a class="text-link" href="${safeUrl(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">Consultar biografia original</a></p>`:''}</article><section class="section"><div class="section-head"><h2>Obras no acervo</h2>${authored.length>3?`<a class="text-link" href="${url('acervo',{author:authored[0].author})}">Ver todas</a>`:''}</div>${authored.length?`<div class="work-grid">${authored.slice(0,6).map((w,i)=>workCard(w,i)).join('')}</div>`:`<p class="muted">Explore outras leituras da cidade no <a class="text-link" href="#/acervo">acervo</a>.</p>`}</section></div>`;}
-  function historyPage(p){const tab=['historia','fotografias','videos'].includes(p.get('aba'))?p.get('aba'):'historia';return `<div class="container"><header class="page-heading history-heading reveal"><div><span class="eyebrow">São José do Egito · Pernambuco</span><h1>Conheça o berço da poesia.</h1><p>História de São José do Egito e registros de suas ruas, monumentos e edifícios.</p></div><img src="assets/cidade-2.webp" width="783" height="391" alt="Escultura com instrumento de cordas em uma rua de São José do Egito"></header><nav class="subnav" aria-label="Registros da cidade">${[['historia','História da cidade'],['fotografias','Fotografias'],['videos','Vídeos']].map(([v,l])=>`<a href="${url('historia',{aba:v})}" ${v===tab?'aria-current="page"':''}>${l}</a>`).join('')}</nav><div id="history-panel">${tab==='historia'?`<div class="history-content"><aside class="side-note">São José do Egito<br>Sertão do Pajeú · Pernambuco</aside><article class="prose">${C.history.map(t=>`<p>${esc(t)}</p>`).join('')}</article></div>`:tab==='fotografias'?`<div class="photo-grid">${C.photos.map((p,i)=>`<figure class="photo-card reveal"><button data-photo="${i}" aria-label="Ampliar fotografia: ${esc(p.title)}"><img src="assets/${p.file}" alt="${esc(p.caption)}" loading="lazy"></button><figcaption><h2>${p.title}</h2><p>${p.caption}</p></figcaption></figure>`).join('')}</div>`:`<section class="video-empty">${icon('video')}<h2>Vídeos de São José do Egito</h2><p>Os vídeos ainda não foram adicionados ao acervo. As fotografias já estão disponíveis.</p><a class="button secondary" href="${url('historia',{aba:'fotografias'})}">Ver fotografias</a></section>`}</div></div>`;}
+  const gallery=[...C.archivePhotos,...C.photos];
+  function archiveCredit(){
+    const source=C.archiveSource;
+    return `<p class="archive-credit">Imagens do vídeo <a href="${safeUrl(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a>, do canal ${esc(source.channel)}.</p>`;
+  }
+  function photoGrid(items,start){
+    return `<div class="photo-grid">${items.map((p,i)=>`
+      <figure class="photo-card reveal">
+        <button data-photo="${start+i}" aria-label="Ampliar fotografia: ${esc(p.title)}">
+          <img src="assets/${p.file}" alt="${esc(p.caption)}" loading="lazy"${p.frame?` style="--frame-width:${10000/p.frame}%"`:''}>
+        </button>
+        <figcaption><h3>${esc(p.title)}</h3><p>${esc(p.caption)}</p></figcaption>
+      </figure>`).join('')}</div>`;
+  }
+  function photoGallery(){
+    return `<section class="archive-block"><h2>Fotografias históricas</h2>${archiveCredit()}${photoGrid(C.archivePhotos,0)}</section>
+      <section class="city-block"><h2>Ruas e monumentos</h2>${photoGrid(C.photos,C.archivePhotos.length)}</section>`;
+  }
+  function videoList(){
+    return `<section class="video-list"><h2>Vídeos históricos</h2>${C.videos.map(v=>`
+      <a class="video-item reveal" href="${safeUrl(v.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="video-play">${icon('play')}</span>
+        <span class="video-info"><strong>${esc(v.title)}</strong>${v.channel?`<span>${esc(v.channel)}</span>`:''}</span>
+        <span class="video-watch">Assistir no ${esc(v.platform)}${icon('external')}<span class="sr-only"> (abre em nova aba)</span></span>
+      </a>`).join('')}</section>`;
+  }
+  function showPhoto(index){
+    const p=gallery[index],d=document.querySelector('#photo-dialog');
+    if(!p)return;
+    if(!d.open){
+      d.innerHTML=`<div class="photo-controls">
+        <button class="icon-button" data-action="previous-photo" aria-label="Fotografia anterior">${icon('chevron')}</button>
+        <span aria-live="polite"></span>
+        <button class="icon-button" data-action="next-photo" aria-label="Próxima fotografia">${icon('chevron')}</button>
+        <button class="icon-button" data-action="close-photo" aria-label="Fechar fotografia" autofocus>${icon('close')}</button>
+      </div><div class="photo-detail"></div>`;
+    }
+    d.dataset.index=index;
+    d.querySelector('[aria-live]').textContent=`${index+1} de ${gallery.length}`;
+    d.querySelector('.photo-detail').innerHTML=`<div class="photo-view"${p.frame?` style="--frame-width:${10000/p.frame}%"`:''}><img src="assets/${p.file}" alt="${esc(p.caption)}"></div>
+      <h2>${esc(p.title)}</h2><p>${esc(p.caption)}</p>${index<C.archivePhotos.length?archiveCredit():''}`;
+    if(!d.open)d.showModal();
+    d.scrollTop=0;
+  }
+  function stepPhoto(delta){
+    const index=Number(document.querySelector('#photo-dialog').dataset.index);
+    showPhoto((index+delta+gallery.length)%gallery.length);
+  }
+  document.querySelector('#photo-dialog').addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      stepPhoto(e.key==='ArrowLeft'?-1:1);
+    }
+  });
+  function historyPage(p){const tab=['historia','fotografias','videos'].includes(p.get('aba'))?p.get('aba'):'historia';return `<div class="container"><header class="page-heading history-heading reveal"><div><span class="eyebrow">São José do Egito · Pernambuco</span><h1>Conheça o berço da poesia.</h1><p>História de São José do Egito e registros de suas ruas, monumentos e edifícios.</p></div><img src="assets/cidade-2.webp" width="783" height="391" alt="Escultura com instrumento de cordas em uma rua de São José do Egito"></header><nav class="subnav" aria-label="Registros da cidade">${[['historia','História da cidade'],['fotografias','Fotografias'],['videos','Vídeos']].map(([v,l])=>`<a href="${url('historia',{aba:v})}" ${v===tab?'aria-current="page"':''}>${l}</a>`).join('')}</nav><div id="history-panel">${tab==='historia'?`<div class="history-content"><aside class="side-note">São José do Egito<br>Sertão do Pajeú · Pernambuco</aside><article class="prose">${C.history.map(t=>`<p>${esc(t)}</p>`).join('')}</article></div>`:tab==='fotografias'?photoGallery():videoList()}</div></div>`;}
   function projectPage(){return `<div class="container"><header class="page-heading reveal"><h1>O projeto Memória Versada</h1></header><section class="project-intro"><div><h2>O que somos</h2><img class="project-symbol" src="assets/simbolo.webp" width="1470" height="665" alt="" loading="lazy"></div><article class="prose">${C.about.slice(0,4).map(t=>`<p>${esc(t)}</p>`).join('')}<blockquote class="project-motto">“Memória Versada é casa<br>Da cultura eternizada.”</blockquote><p>${esc(C.about[4])}</p></article></section><section class="team-section"><div class="section-head"><div><h2>Equipe do projeto</h2></div></div><div class="team-grid">${C.team.map(([name,role,file])=>`<article class="team-card"><img src="assets/equipe/${file}.webp?v=2" alt="${name}" width="145" height="145" loading="lazy"><h3>${name}</h3><p>${role}</p></article>`).join('')}</div></section></div>${contribute()}`;}
   function notFound(){return '<div class="container section empty"><h1>Página não encontrada.</h1><p>Explore as obras e os autores pelo acervo.</p><a class="button" href="#/acervo">Abrir acervo</a></div>';}
   function current(){
     const [path,query='']=location.hash.replace(/^#\/?/,'').split('?');
     const params=new URLSearchParams(query);
+    if(path==='acervo' && params.get('genre')==='Poesia')params.set('genre','Poema');
     // Links antigos podem usar uma forma abreviada do nome no filtro.
     const name=params.get('author');
     if(path==='acervo' && name && !works.some(w=>w.author===name)){
@@ -156,9 +213,12 @@
       if(action==='print')window.print();
       if(action==='share'){try{await navigator.clipboard.writeText(location.href);toast('Link da obra copiado.');}catch{toast('Copie o endereço da obra na barra do navegador.');}}
       if(action==='close-photo')document.querySelector('#photo-dialog').close();
+      if(action==='previous-photo')stepPhoto(-1);
+      if(action==='next-photo')stepPhoto(1);
     }
     const remove=e.target.closest('[data-remove-filter]');if(remove)updateQuery(remove.dataset.removeFilter,'');
-    const photo=e.target.closest('[data-photo]');if(photo){const p=C.photos[Number(photo.dataset.photo)];const d=document.querySelector('#photo-dialog');d.innerHTML=`<button class="icon-button close-dialog" data-action="close-photo" aria-label="Fechar fotografia">${icon('close')}</button><img src="assets/${p.file}" alt="${esc(p.caption)}"><p>${esc(p.caption)}</p>`;d.showModal();}
+    const photo=e.target.closest('[data-photo]');
+    if(photo)showPhoto(Number(photo.dataset.photo));
     if(e.target.matches('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}
   });
   async function init(){try{
