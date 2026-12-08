@@ -72,7 +72,18 @@
   function historyPage(p){const tab=['historia','fotografias','videos'].includes(p.get('aba'))?p.get('aba'):'historia';return `<div class="container"><header class="page-heading history-heading reveal"><div><span class="eyebrow">São José do Egito · Pernambuco</span><h1>Conheça o berço da poesia.</h1><p>História de São José do Egito e registros de suas ruas, monumentos e edifícios.</p></div><img src="assets/cidade-2.webp" width="783" height="391" alt="Escultura com instrumento de cordas em uma rua de São José do Egito"></header><nav class="subnav" aria-label="Registros da cidade">${[['historia','História da cidade'],['fotografias','Fotografias'],['videos','Vídeos']].map(([v,l])=>`<a href="${url('historia',{aba:v})}" ${v===tab?'aria-current="page"':''}>${l}</a>`).join('')}</nav><div id="history-panel">${tab==='historia'?`<div class="history-content"><aside class="side-note">São José do Egito<br>Sertão do Pajeú · Pernambuco</aside><article class="prose">${C.history.map(t=>`<p>${esc(t)}</p>`).join('')}</article></div>`:tab==='fotografias'?`<div class="photo-grid">${C.photos.map((p,i)=>`<figure class="photo-card reveal"><button data-photo="${i}" aria-label="Ampliar fotografia: ${esc(p.title)}"><img src="assets/${p.file}" alt="${esc(p.caption)}" loading="lazy"></button><figcaption><h2>${p.title}</h2><p>${p.caption}</p></figcaption></figure>`).join('')}</div>`:`<section class="video-empty">${icon('video')}<h2>Vídeos de São José do Egito</h2><p>Os vídeos ainda não foram adicionados ao acervo. As fotografias já estão disponíveis.</p><a class="button secondary" href="${url('historia',{aba:'fotografias'})}">Ver fotografias</a></section>`}</div></div>`;}
   function projectPage(){return `<div class="container"><header class="page-heading reveal"><h1>O projeto Memória Versada</h1></header><section class="project-intro"><div><h2>O que somos</h2><img class="project-symbol" src="assets/simbolo.webp" width="1470" height="665" alt="" loading="lazy"></div><article class="prose">${C.about.slice(0,4).map(t=>`<p>${esc(t)}</p>`).join('')}<blockquote class="project-motto">“Memória Versada é casa<br>Da cultura eternizada.”</blockquote><p>${esc(C.about[4])}</p></article></section><section class="team-section"><div class="section-head"><div><h2>Equipe do projeto</h2></div></div><div class="team-grid">${C.team.map(([name,role,file])=>`<article class="team-card"><img src="assets/equipe/${file}.webp?v=2" alt="${name}" width="145" height="145" loading="lazy"><h3>${name}</h3><p>${role}</p></article>`).join('')}</div></section></div>${contribute()}`;}
   function notFound(){return '<div class="container section empty"><h1>Página não encontrada.</h1><p>Explore as obras e os autores pelo acervo.</p><a class="button" href="#/acervo">Abrir acervo</a></div>';}
-  function current(){const raw=location.hash.replace(/^#\/?/,'');const [path,query='']=raw.split('?');return {path,params:new URLSearchParams(query)};}
+  function current(){
+    const [path,query='']=location.hash.replace(/^#\/?/,'').split('?');
+    const params=new URLSearchParams(query);
+    // Links antigos podem usar uma forma abreviada do nome no filtro.
+    const name=params.get('author');
+    if(path==='acervo' && name && !works.some(w=>w.author===name)){
+      const author=authorFor(name);
+      const credit=author && works.find(w=>w.authorId===author.id)?.author;
+      if(credit)params.set('author',credit);
+    }
+    return {path,params};
+  }
   function route(initial=false){
     const previousPath=lastRoute.replace(/^#\/?/,'').split('?')[0];
     const {path,params}=current();const parts=path.split('/');
